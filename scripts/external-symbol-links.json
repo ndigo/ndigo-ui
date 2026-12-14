@@ -1,0 +1,180 @@
+{
+  "@ndigo/auth-core": {
+    "AuthAdapter": "#",
+    "AuthResult": "#",
+    "PasswordEncoder": "#",
+    "Principal": "#",
+    "SessionStore": "#",
+    "UserStore": "#"
+  },
+  "@ndigo/cache": {
+    "CacheMiss": "#"
+  },
+  "@ndigo/content": {
+    "ContentSource": "#",
+    "MessageSource": "#"
+  },
+  "@ndigo/context": {
+    "ApplicationEventEmitterAware": "#",
+    "ContentSource": "#",
+    "ContentSourceAware": "#",
+    "EntryDecorator": "#",
+    "EntryRegistryProcessor": "#",
+    "LifecycleProcessor": "#",
+    "ResourceLoader": "#",
+    "ResourceLoaderAware": "#",
+    "SecretCipher": "#"
+  },
+  "@ndigo/core": {
+    "AgentTool": "#",
+    "AgentToolAnnotations": "#",
+    "AgentToolHost": "#",
+    "AgentToolRegistration": "#",
+    "ArrayEntries": "#",
+    "EntryProcessor": "#",
+    "Factory": "#",
+    "FrameworkError": "#",
+    "Map": "#",
+    "MapEntries": "#",
+    "MapKey": "#",
+    "MapValue": "#",
+    "Matchable": "#",
+    "MediaTypeParameters": "#",
+    "NumberComparator": "#",
+    "ObjectEntries": "#",
+    "ProfileTerm": "#",
+    "SetEntries": "#",
+    "SpecificityComparator": "#",
+    "StringComparator": "#",
+    "SupportedMediaType": "#",
+    "reduce": "#",
+    "string": "#"
+  },
+  "@ndigo/dispatcher": {
+    "AbstractPlatformArgumentResolver.resolveBoundArgument": "#",
+    "AbstractRouteErrorResolver": "#",
+    "Dispatcher": "#",
+    "InterceptorDenial": "#",
+    "MappingRegistry": "#",
+    "MissingParameterError": "#",
+    "Model": "#",
+    "ModelAndView": "#",
+    "NavigatorLanguageResolver": "#",
+    "ParameterBindingError": "#",
+    "RouteHandlerInterceptor": "#",
+    "RouteMappingValue": "#",
+    "SocketSession": "#",
+    "SystemThemeResolver": "#",
+    "ViewNameTranslator": "#",
+    "default": "#",
+    "MaybeHandler": "#"
+  },
+  "@ndigo/factory": {
+    "Constructable": "#",
+    "ContextToken": "#",
+    "EntryRegistryProcessor": "#",
+    "Factory": "#",
+    "Initializable": "#",
+    "InitializationAwareProcessor": "#",
+    "PrototypeScope": "#",
+    "SingletonScope": "#"
+  },
+  "@ndigo/http": {
+    "CompletionAwareHTTPInterceptor": "#",
+    "ErrorAwareHTTPInterceptor": "#",
+    "InitializationAwareHTTPInterceptor": "#",
+    "MatrixString": "#",
+    "QueryString": "#",
+    "RequestAwareHTTPInterceptor": "#",
+    "ResponseAwareHTTPInterceptor": "#",
+    "ResponseError": "#"
+  },
+  "@ndigo/jobs": {
+    "JobDriver": "#",
+    "OutboxStore": "#"
+  },
+  "@ndigo/locks": {
+    "LockAcquireOptions": "#",
+    "LockDriver": "#",
+    "LockHandle": "#"
+  },
+  "@ndigo/log": {
+    "Logger": "#"
+  },
+  "@ndigo/management": {
+    "ManagementAutoConfigurationOptions": "#"
+  },
+  "@ndigo/orm": {
+    "ClassType": "#"
+  },
+  "@ndigo/platform-node": {
+    "DEFAULT_MPART_LIMITS": "#",
+    "HTTPServer": "#",
+    "NodeDispatcher": "#",
+    "NodeMultipartFileMethodArgumentResolver": "#",
+    "NodeSocketSessionRegistry": "#",
+    "NodeSocketSessionRegistry.broadcastTo": "#",
+    "ResourceLoader": "#",
+    "UnresolvedResource": "#"
+  },
+  "@ndigo/platform-web": {
+    "BrowserDispatcher": "#",
+    "CookieAttributeValue": "#",
+    "Parser": "#",
+    "RouteHistory": "#",
+    "RouteTransaction": "#"
+  },
+  "@ndigo/rate-limit": {
+    "FixedWindowRateLimiter": "#",
+    "RATE_LIMITER": "#",
+    "RateLimitPolicy": "#",
+    "RateLimitResult": "#",
+    "RateLimiter": "#",
+    "likeRateLimiter": "#",
+    "validateRateLimitPolicy": "#"
+  },
+  "@ndigo/router": {
+    "ACCEPT_LANGUAGE_ATTRIBUTE": "#",
+    "Route": "#"
+  },
+  "@ndigo/service": {
+    "Service": "#"
+  },
+  "@ndigo/socket": {
+    "ReconnectTrigger": "#",
+    "SocketFanout": "#",
+    "SocketFanoutMessage": "#",
+    "SocketFanoutScope": "#",
+    "SocketSession": "#",
+    "WebSocketClient": "#"
+  },
+  "@ndigo/telemetry": {
+    "FeatureMetricAggregator": "#",
+    "LoggerFactory": "#"
+  },
+  "@ndigo/test": {
+    "MockResult": "#"
+  },
+  "@ndigo/util": {
+    "LikeDescriptor": "#",
+    "Numeric": "#"
+  },
+  "@ndigo/view": {
+    "AbstractCachingViewResolver._loadView": "#",
+    "AbstractSerializingView.serialize": "#",
+    "ProducerView": "#",
+    "View": "#",
+    "ViewTarget": "#",
+    "RenderResult": "#"
+  },
+  "typescript": {
+    "external": "#"
+  },
+  "@ndigo/orm-drizzle": {
+    "DrizzleEntityManager": "#"
+  },
+  "@ndigo/oxlint-plugin": {
+    "DECORATOR_METHOD": "#",
+    "IdentifierLike": "#"
+  }
+}

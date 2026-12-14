@@ -37,6 +37,7 @@ pnpm build:storybook
 pnpm storybook:check
 pnpm ui:a2ui-map:build  # regenerate the A2UI component map
 pnpm ui:a2ui-map:check
+pnpm doc:api            # generated API reference per package (not committed)
 ```
 
 ## Framework packages
