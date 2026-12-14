@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": ["**/api/**", "**/lib/**", "**/dist/**", "**/storybook-static/**"],
+  "ignoreDependencies": ["@tsmetadata/polyfill"],
+  "exclude": ["optionalPeerDependencies"],
+  "ignoreIssues": {
+    "**/_*.ts": ["exports", "types", "nsExports", "nsTypes"],
+    "packages/ndigo-ui/registry/**": ["exports", "types"]
+  },
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/*.mjs"]
+    },
+    "apps/*": {
+      "ignoreIssues": {
+        "**/*": ["exports", "types", "nsExports", "nsTypes", "enumMembers", "namespaceMembers", "duplicates"],
+        "package.json": ["devDependencies"]
+      }
+    }
+  }
+}

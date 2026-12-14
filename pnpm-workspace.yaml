@@ -1,0 +1,40 @@
+packages:
+  - 'packages/*'
+  - 'apps/*'
+
+linkWorkspacePackages: deep
+preferWorkspacePackages: true
+saveWorkspaceProtocol: rolling
+
+catalog:
+  '@tsmetadata/polyfill': '^1.1.3'
+  vite: '>=8.2.4'
+  zod: '^4.6.7'
+
+# Local development: the framework packages are not published yet, so the
+# @ndigo/ui-web dependency graph resolves against the adjacent ndigo checkout.
+# Remove these overrides (and the `link:` specifiers in
+# packages/ndigo-ui-web/package.json) once framework packages are published.
+overrides:
+  '@ndigo/boot': link:../ndigo/packages/ndigo-boot
+  '@ndigo/collections': link:../ndigo/packages/ndigo-collections
+  '@ndigo/content': link:../ndigo/packages/ndigo-content
+  '@ndigo/context': link:../ndigo/packages/ndigo-context
+  '@ndigo/core': link:../ndigo/packages/ndigo-core
+  '@ndigo/dispatcher': link:../ndigo/packages/ndigo-dispatcher
+  '@ndigo/factory': link:../ndigo/packages/ndigo-factory
+  '@ndigo/http': link:../ndigo/packages/ndigo-http
+  '@ndigo/log': link:../ndigo/packages/ndigo-log
+  '@ndigo/platform-web': link:../ndigo/packages/ndigo-platform-web
+  '@ndigo/router': link:../ndigo/packages/ndigo-router
+  '@ndigo/signals': link:../ndigo/packages/ndigo-signals
+  '@ndigo/socket': link:../ndigo/packages/ndigo-socket
+  '@ndigo/util': link:../ndigo/packages/ndigo-util
+  '@ndigo/view': link:../ndigo/packages/ndigo-view
+  '@ndigo/view-webcomponent': link:../ndigo/packages/ndigo-view-webcomponent
+
+onlyBuiltDependencies:
+  - esbuild
+
+allowBuilds:
+  esbuild: true

@@ -1,0 +1,36 @@
+.DS_Store
+coverage
+storybook-static
+node_modules
+tmp
+*.log
+*.tsbuildinfo
+
+# TypeScript build output
+**/lib/
+**/dist/
+**/.tscache/
+
+# Vitest
+.vitest
+
+# Generated API reference (produced on demand)
+/API.md
+/packages/*/api/
+
+# Hand-authored application sources under `src/lib/` (the registry copy-in
+# foundation for the UI lab) must not be swallowed by `**/lib/`.
+!apps/20-ndigo-ui-lab/src/lib/
+!apps/20-ndigo-ui-lab/src/lib/**
+
+# Hand-authored Vite ambient types for the UI lab.
+!apps/20-ndigo-ui-lab/src/vite-env.d.ts
+
+# Agent trees are generated locally, not committed.
+/.agents/
+/.omp/
+/.opencode/
+/.trail/
+
+# pnpm
+.pnpm-debug.log

@@ -1,0 +1,72 @@
+{
+  "ignorePatterns": [
+    "coverage",
+    "lib",
+    "dist",
+    "storybook-static",
+    "node_modules",
+    "**/lib/**",
+    "**/dist/**",
+    "**/storybook-static/**",
+    "**/coverage/**",
+    "**/node_modules/**",
+    "*.config.js",
+    "*.config.mjs",
+    "*.config.ts"
+  ],
+  "rules": {
+    "no-unused-vars": "off",
+    "no-undef": "off",
+    "@typescript-eslint/no-explicit-any": "off",
+    "@typescript-eslint/no-unused-vars": [
+      "warn",
+      {
+        "vars": "local",
+        "args": "none",
+        "caughtErrors": "none",
+        "varsIgnorePattern": "^_",
+        "ignoreRestSiblings": true
+      }
+    ],
+    "no-shadow": "warn",
+    "no-useless-escape": "warn",
+    "no-unsafe-optional-chaining": "warn",
+    "no-sparse-arrays": "warn",
+    "no-unneeded-ternary": "warn",
+    "no-extra-boolean-cast": "warn",
+    "no-unused-private-class-members": "warn",
+    "no-this-alias": "warn",
+    "prefer-set-size": "warn",
+    "require-module-specifiers": "warn",
+    "preserve-caught-error": "warn",
+    "no-await-in-loop": "warn"
+  },
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2022": true
+  },
+  "globals": {
+    "process": "readonly",
+    "Buffer": "readonly",
+    "afterAll": "readonly",
+    "afterEach": "readonly",
+    "beforeAll": "readonly",
+    "beforeEach": "readonly",
+    "describe": "readonly",
+    "it": "readonly",
+    "expect": "readonly",
+    "test": "readonly",
+    "vi": "readonly"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.spec.ts", "**/*.test.ts", "**/test/**/*.ts", "**/test/**/*.js", "**/test/**/*.mjs"],
+      "rules": {
+        "@typescript-eslint/no-unused-vars": "off",
+        "no-shadow": "off",
+        "no-useless-escape": "off"
+      }
+    }
+  ]
+}

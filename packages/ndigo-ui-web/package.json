@@ -31,10 +31,10 @@
   "author": "Jeff Rose <jeff_rose@outlook.com>",
   "sideEffects": false,
   "dependencies": {
-    "@ndigo/context": "~0.0.1",
-    "@ndigo/platform-web": "~0.0.1",
-    "@ndigo/router": "~0.0.1",
-    "@ndigo/ui": "~0.0.1"
+    "@ndigo/context": "link:../../ndigo/packages/ndigo-context",
+    "@ndigo/platform-web": "link:../../ndigo/packages/ndigo-platform-web",
+    "@ndigo/router": "link:../../ndigo/packages/ndigo-router",
+    "@ndigo/ui": "workspace:~0.0.1"
   },
   "files": [
     "api",

@@ -1,0 +1,38 @@
+{
+  "tabWidth": 4,
+  "useTabs": false,
+  "endOfLine": "lf",
+  "semi": true,
+  "singleQuote": true,
+  "trailingComma": "es5",
+  "printWidth": 120,
+  "arrowParens": "always",
+  "bracketSpacing": true,
+  "jsxSingleQuote": false,
+  "sortPackageJson": false,
+  "proseWrap": "preserve",
+  "ignorePatterns": [
+    "/api/",
+    "packages/*/api/",
+    "packages/*/skills/",
+    "lib/",
+    "dist/",
+    "storybook-static/",
+    "coverage/",
+    "*.map",
+    "*.tsbuildinfo",
+    "pnpm-lock.yaml",
+    "node_modules/",
+    "*.log",
+    ".tscache/",
+    "AGENTS.md"
+  ],
+  "overrides": [
+    {
+      "files": ["*.json", "*.yaml", "*.yml"],
+      "options": {
+        "tabWidth": 2
+      }
+    }
+  ]
+}
