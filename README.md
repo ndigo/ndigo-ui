@@ -1,5 +1,9 @@
 # Ndigo UI
 
+> **Pre-release.** Ndigo UI is at `0.0.x` and **not ready for consumption**:
+> registry items, tokens, and themes may change between commits. Installed
+> copy-in source is yours to keep, but review each item before updating.
+
 The owned design system for Ndigo applications: brand tokens, theme layers, and a
 shadcn-compatible registry of copy-in components.
 
