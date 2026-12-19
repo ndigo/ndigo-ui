@@ -239,7 +239,7 @@
         },
         {
           "target": "src/ui/nd-select/nd-select.ts",
-          "sha256": "1d48f3e133c420f866972794889dd011090bd2e97c0fa5ad7d55c234d8858da1"
+          "sha256": "d766793e48b4b7a066dcf8aa1e7c69e6702cf0d43c792ccb7ecccd2fcb191590"
         }
       ],
       "installedAt": "2026-12-02T21:23:42.177Z"

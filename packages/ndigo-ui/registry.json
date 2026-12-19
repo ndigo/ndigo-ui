@@ -364,7 +364,7 @@
           "target": "@ui/nd-select/nd-select.css"
         }
       ],
-      "docs": "`<nd-select>` derives its collection from `[data-part=\"item\"][data-value]` markup; see the item README."
+      "docs": "`<nd-select>` derives its collection from `[data-part=\"item\"][data-value]` markup and rebuilds it when items change; see the item README."
     },
     {
       "name": "combobox",

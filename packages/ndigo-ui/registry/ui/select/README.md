@@ -33,6 +33,15 @@ native `<select>` in sync, so the value submits with the form.
 A root wrapper, hidden `<select>`, and placeholder value text are created on
 connect. Items live directly inside the content listbox.
 
+## Dynamic options
+
+The collection is rebuilt when `[data-part="item"][data-value]` elements are
+added, removed, or re-labelled, so options loaded from an API or filtered by
+another control can be rendered into the content listbox after connect. The
+hidden `<select>` and selected value text update with the new collection. Call
+`refresh()` when changing `data-value` or `data-disabled` in place, since
+attribute mutations are not observed.
+
 ## Attributes
 
 | Attribute     | Type      | Description                                     |
@@ -55,6 +64,8 @@ connect. Items live directly inside the content listbox.
 ## Methods
 
 - `select(value)` — select one value programmatically.
+- `refresh()` — re-read the authored items and rebuild the collection, value
+  text, and hidden select.
 
 ## Keyboard and accessibility
 

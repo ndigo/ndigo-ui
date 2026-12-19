@@ -95,6 +95,61 @@ describe('<nd-select>', () => {
         expect(select.dataset.value).toBe('cherry');
     });
 
+    it('rebuilds the collection when items are added or replaced after connect', async () => {
+        const select = mountElement<NdSelect>('nd-select', MARKUP, { value: 'banana' });
+        await flush();
+        const content = getPart<HTMLElement>(select, '[data-part="content"]');
+        const hidden = getPart<HTMLSelectElement>(select, '[data-part="hidden-select"]');
+
+        const date = document.createElement('div');
+        date.dataset.part = 'item';
+        date.dataset.value = 'date';
+        date.innerHTML = '<span data-part="item-text">Date</span><span data-part="item-indicator">✓</span>';
+        content.append(date);
+        await flush();
+
+        expect(hidden.options).toHaveLength(5);
+        expect([...hidden.options].map((option) => option.value)).toContain('date');
+        expect(date.getAttribute('role')).toBe('option');
+
+        const replacement = document.createElement('div');
+        replacement.innerHTML = `
+            <div data-part="item" data-value="kiwi"><span data-part="item-text">Kiwi</span></div>
+            <div data-part="item" data-value="lemon"><span data-part="item-text">Lemon</span></div>
+        `;
+        content.replaceChildren(...replacement.children);
+        await flush();
+
+        expect(hidden.options).toHaveLength(3);
+        expect([...hidden.options].map((option) => option.value)).toEqual(['', 'kiwi', 'lemon']);
+        expect(getPart<HTMLElement>(select, '[data-part="item"][data-value="lemon"]').getAttribute('role')).toBe(
+            'option'
+        );
+
+        getPart<HTMLElement>(select, '[data-part="trigger"]').click();
+        await flush();
+        getPart<HTMLElement>(select, '[data-part="item"][data-value="lemon"]').click();
+        await flush();
+
+        expect(select.dataset.value).toBe('lemon');
+        expect(getPart<HTMLElement>(select, '[data-part="value-text"]').textContent).toBe('Lemon');
+        expect(hidden.value).toBe('lemon');
+    });
+
+    it('refreshes after item attributes change in place', async () => {
+        const select = mountElement<NdSelect>('nd-select', MARKUP, { value: 'apple' });
+        await flush();
+        const banana = getPart<HTMLElement>(select, '[data-part="item"][data-value="banana"]');
+        banana.dataset.value = 'plantain';
+        banana.setAttribute('data-disabled', '');
+        select.refresh();
+        await flush();
+
+        const hidden = getPart<HTMLSelectElement>(select, '[data-part="hidden-select"]');
+        expect([...hidden.options].map((option) => option.value)).toEqual(['', 'apple', 'plantain', 'cherry']);
+        expect(banana.getAttribute('aria-disabled')).toBe('true');
+    });
+
     it('does not submit or validate a real value when empty', async () => {
         const form = document.createElement('form');
         form.innerHTML = `<nd-select name="fruit" required>${MARKUP}</nd-select>`;
