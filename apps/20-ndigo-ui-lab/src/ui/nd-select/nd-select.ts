@@ -2,7 +2,8 @@
  * `<nd-select>` — single-select dropdown built on the Zag.js select machine.
  *
  * Items are authored as `[data-part="item"][data-value]` elements; the
- * collection, hidden native `<select>`, and value text are derived from them.
+ * collection, hidden native `<select>`, and value text are derived from them
+ * and rebuilt when items are added, removed, or re-labelled.
  */
 import { ListCollection } from '@zag-js/collection';
 import { connect as connectSelect, machine as selectMachine } from '@zag-js/select';
@@ -25,6 +26,7 @@ export class NdSelect extends NdElement {
 
     #machineId = '';
     #collection = new ListCollection<SelectItem>({ items: [] });
+    #observer: MutationObserver | undefined;
     #controller = createZagElement({
         machine: selectMachine,
         connect: (service) => connectSelect(service, normalizeProps),
@@ -56,19 +58,17 @@ export class NdSelect extends NdElement {
         this.#machineId ||= this.id || `nd-select-${++nextId}`;
         const root = ensureRootElement(this);
         this.#ensureHiddenSelect(root);
-        this.#collection = new ListCollection<SelectItem>({
-            items: this.#readItems(),
-            itemToValue: (item) => item.value,
-            itemToString: (item) => item.label,
-            isItemDisabled: (item) => item.disabled,
-        });
+        this.#collection = this.#buildCollection(this.#readItems());
         this.#controller.start();
         const value = this.#controller.api?.value ?? [];
         this.#syncValueText(value);
         this.#syncHiddenSelect(value);
+        this.#observeItems();
     }
 
     protected onDisconnect(): void {
+        this.#observer?.disconnect();
+        this.#observer = undefined;
         this.#controller.stop();
     }
 
@@ -100,6 +100,21 @@ export class NdSelect extends NdElement {
         this.#controller.api?.setValue([value]);
     }
 
+    /**
+     * Re-reads the `[data-part="item"][data-value]` markup and rebuilds the
+     * collection, value text, and hidden select. Item additions, removals, and
+     * text changes are observed automatically; call this after changing
+     * `data-value` or `data-disabled` in place.
+     */
+    refresh(): void {
+        this.#collection = this.#buildCollection(this.#readItems());
+        if (!this.#controller.started) return;
+        this.#controller.updateProps({ collection: this.#collection });
+        const value = this.#controller.api?.value ?? [];
+        this.#syncValueText(value);
+        this.#syncHiddenSelect(value);
+    }
+
     #initialValue(): string[] {
         const value = this.getAttribute('value');
         return value === null || value.length === 0 ? [] : [value];
@@ -122,6 +137,31 @@ export class NdSelect extends NdElement {
                 disabled: item.hasAttribute('data-disabled') || item.hasAttribute('disabled'),
             };
         });
+    }
+
+    #buildCollection(items: readonly SelectItem[]): ListCollection<SelectItem> {
+        return new ListCollection<SelectItem>({
+            items,
+            itemToValue: (item) => item.value,
+            itemToString: (item) => item.label,
+            isItemDisabled: (item) => item.disabled,
+        });
+    }
+
+    #observeItems(): void {
+        if (typeof MutationObserver === 'undefined') return;
+        this.#observer = new MutationObserver((records) => {
+            // Value text and hidden select updates are part of a refresh, not
+            // authored item changes, and must not retrigger it.
+            if (records.every((record) => this.#isSyncedPart(record.target))) return;
+            this.refresh();
+        });
+        this.#observer.observe(this, { childList: true, characterData: true, subtree: true });
+    }
+
+    #isSyncedPart(node: Node): boolean {
+        const element = node instanceof Element ? node : node.parentElement;
+        return element?.closest('[data-part="hidden-select"], [data-part="value-text"]') != null;
     }
 
     #syncValueText(values: readonly string[]): void {
