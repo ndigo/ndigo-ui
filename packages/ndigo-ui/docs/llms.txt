@@ -44,3 +44,55 @@ for usage; the workspace guide index ships with `@ndigo/cli` as
 - `NDIGO_LIGHT_THEME`
 - `SOLARIZED_DARK_THEME`
 - `SOLARIZED_LIGHT_THEME`
+
+<!-- registry:items:start -->
+## Registry items
+
+Every item in `registry.json`: `element` ships a custom element, `CSS-only` styles native markup,
+`block` is a composed page section, `theme` is the token/base stylesheets, and `foundation` is the
+copy-in base library. Install one with `ndigo ui add <item>`.
+
+- `theme` (theme) — **Ndigo theme**: Ndigo brand tokens (--nd-*) plus the opt-in base layer for native elements.
+- `lib` (foundation) — **Ndigo element foundation**: Shared light-DOM custom-element base and the Zag.js machine controller.
+- `dialog` (element) — **Dialog**: Modal dialog with focus trapping, dismissal, and ARIA wiring from the Zag.js dialog machine.
+- `menu` (element) — **Menu**: Dropdown menu with roving highlight, typeahead, and dismissal from the Zag.js menu machine.
+- `button` (CSS-only) — **Button**: Native-first button styles with variants and sizes; no runtime and no custom element.
+- `app-shell` (block) — **App shell**: Responsive application frame with a skip link, banner, primary nav, sidebar, main landmark, and footer.
+- `input` (CSS-only) — **Input**: Native text inputs and textareas with focus, disabled, and invalid states.
+- `field` (CSS-only) — **Field**: Label, help, and error scaffolding for native form controls.
+- `checkbox` (CSS-only) — **Checkbox and radio**: Native checkboxes and radios with the brand accent, focus, and choice-group layout.
+- `popover` (element) — **Popover**: Non-modal overlay with a trigger, positioned surface, title/description, close, and arrow.
+- `tooltip` (element) — **Tooltip**: Hint surface with hover/focus delays, arrow, and aria-describedby wiring.
+- `tabs` (element) — **Tabs**: Tablist, roving focus, arrow navigation, and tabpanels.
+- `accordion` (element) — **Accordion**: Expandable items with single/multiple and collapsible modes.
+- `switch` (element) — **Switch**: Labelled toggle with a hidden checkbox and the ARIA switch contract.
+- `slider` (element) — **Slider**: Single-value range with track, range, thumb, and keyboard steps.
+- `toast` (element) — **Toast**: Single transient notification with live-region semantics and auto-dismiss.
+- `select` (element) — **Select**: Single-select dropdown with a hidden native select and listbox options.
+- `combobox` (element) — **Combobox**: Filterable single-select with an input, listbox, and filtered collection.
+- `drawer` (element) — **Drawer**: Edge-anchored dialog with end, start, bottom, and top placement.
+- `command` (block) — **Command palette**: Modal command palette: a combobox inside a dialog, opened with Cmd/Ctrl+K.
+- `date-picker` (element) — **Date picker**: Popup calendar with an ISO form value, keyboard navigation, and min/max bounds.
+- `scroll-area` (element) — **Scroll area**: Styled scrolling viewport with custom scrollbars, corner, and hover/drag states.
+- `pagination` (CSS-only) — **Pagination**: Native page navigation with links, a current-page state, ellipsis, and disabled edges.
+- `navigation-menu` (element) — **Navigation menu**: Site navigation with dropdown content, hover/click triggers, and keyboard item navigation.
+- `tags-input` (element) — **Tags input**: Removable tag chips with a hidden form value, max limit, paste parsing, and inline editing.
+- `file-upload` (element) — **File upload**: Dropzone with accept/size/count validation, a hidden file input, and a removable file list.
+- `table` (CSS-only) — **Table**: Native tables with an overflow wrapper, sortable headers, numeric alignment, and row states.
+- `data-table` (block) — **Data table**: Sortable, selectable, paged table composed from the table, checkbox, button, and pagination items.
+- `alert` (CSS-only) — **Alert**: Inline status message with info, success, warning, and danger variants.
+- `badge` (CSS-only) — **Badge**: Compact status label with neutral, accent, and semantic variants.
+- `card` (element) — **Card**: Content surface with media, header, content, and footer parts.
+- `separator` (CSS-only) — **Separator**: Horizontal or vertical rule for grouping content.
+- `skeleton` (CSS-only) — **Skeleton**: Loading placeholder shapes with a reduced-motion-safe shimmer.
+- `spinner` (CSS-only) — **Spinner**: Rotating loading indicator with sizes and reduced-motion handling.
+- `breadcrumb` (CSS-only) — **Breadcrumb**: Hierarchical page trail with links and a current-page marker.
+- `kbd` (CSS-only) — **Keyboard key**: Key caps and keyboard chords for shortcut hints.
+- `aspect-ratio` (CSS-only) — **Aspect ratio**: Fixed-ratio media frame that reserves space before loading.
+- `item` (CSS-only) — **Item**: List row with media, title, description, and trailing actions.
+- `text` (element) — **Text**: One styled text run with a variant size step.
+- `typography` (CSS-only) — **Typography**: Scoped prose styles for rendered long-form content.
+- `code-block` (block) — **Code block**: Preformatted code surface with a language label, copy button, and nd-copy event.
+- `sidebar` (block) — **Sidebar**: Sticky section navigation with native collapsible groups, active links, and a footer.
+- `a2ui-surface` (element) — **A2UI surface**: Renders A2UI 1.0 surfaces with the installed ndigo-ui custom elements.
+<!-- registry:items:end -->
