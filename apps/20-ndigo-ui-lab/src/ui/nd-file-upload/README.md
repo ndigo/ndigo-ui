@@ -21,6 +21,10 @@ The element is the machine root and creates the hidden file input and the
 `item-group` list. The dropzone is the clickable/drop surface; keep the trigger
 separate so the dropzone does not nest a button inside its `role="button"`.
 
+Authored `id` attributes on the host, label, dropzone, trigger, and hidden
+input are preserved and used in the ARIA wiring, so `getElementById()` keeps
+working after connect.
+
 ## Attributes
 
 | Attribute       | Type      | Description                           |
@@ -45,10 +49,41 @@ separate so the dropzone does not nest a button inside its `role="button"`.
 - `nd-file-reject` — `detail: { files: { file, errors }[] }`, emitted when the
   machine rejects files.
 
-## Methods
+## Methods and properties
 
 - `openFilePicker()` — open the browser picker.
 - `clear()` — remove every accepted file.
+- `files` _(getter)_ — `readonly File[]`, the accepted files in selection
+  order. It is the authoritative list: it includes dropped files and reflects
+  removals, while the hidden input only carries files chosen through the
+  picker.
+
+## Form submission
+
+The hidden input is named by `name`, so a surrounding native `<form>` submits
+picker-selected files without any script. Dropped files never reach that input,
+and removing a file in the list does not remove it from the input's `FileList`,
+so for a complete payload read `files` and build the `FormData` yourself:
+
+```html
+<form id="upload-form">
+    <nd-file-upload name="attachments" accept="image/*,.pdf" max-files="3">…</nd-file-upload>
+    <button type="submit">Upload</button>
+</form>
+```
+
+```ts
+const form = document.querySelector('#upload-form');
+const upload = form.querySelector('nd-file-upload');
+
+form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    data.delete('attachments'); // the hidden input is a stale subset
+    for (const file of upload.files) data.append('attachments', file, file.name);
+    await fetch('/upload', { method: 'POST', body: data });
+});
+```
 
 ## Accessibility
 

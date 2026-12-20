@@ -18,6 +18,8 @@
     "format:check": "oxfmt --check .",
     "doc:api": "node scripts/doc-api.mjs",
     "doc:check": "node scripts/doc-api.mjs",
+    "doc:llms": "node packages/ndigo-ui/scripts/build-llms.mjs",
+    "doc:llms:check": "node packages/ndigo-ui/scripts/build-llms.mjs --check",
     "ui:a2ui-map:build": "node packages/ndigo-ui/scripts/build-a2ui-map.mjs",
     "ui:a2ui-map:check": "node packages/ndigo-ui/scripts/build-a2ui-map.mjs --check",
     "storybook": "pnpm --filter @ndigo/ui-storybook storybook",

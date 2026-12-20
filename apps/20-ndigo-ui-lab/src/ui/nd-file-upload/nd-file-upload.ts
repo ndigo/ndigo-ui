@@ -6,7 +6,7 @@
  * validation, the hidden file input, and the accepted file list.
  */
 import { connect as connectFileUpload, machine as fileUploadMachine } from '@zag-js/file-upload';
-import type { Api as FileUploadApi, FileMimeType } from '@zag-js/file-upload';
+import type { Api as FileUploadApi, ElementIds, FileMimeType } from '@zag-js/file-upload';
 import { normalizeProps, spreadProps } from '@zag-js/vanilla';
 import { defineElement, NdElement } from '@/lib/base-element';
 import { createZagElement } from '@/lib/zag-element';
@@ -28,6 +28,11 @@ const REJECTION_REASONS: Record<string, string> = {
 
 let nextId = 0;
 
+function authoredId(element: Element | null | undefined): string | undefined {
+    const id = element?.getAttribute('id');
+    return id === null || id === undefined || id.length === 0 ? undefined : id;
+}
+
 export class NdFileUpload extends NdElement {
     static observedAttributes = [
         'name',
@@ -42,6 +47,7 @@ export class NdFileUpload extends NdElement {
     ];
 
     #machineId = '';
+    #ids: ElementIds = {};
     #items = new Map<File, HTMLElement>();
     /** An `aria-label` the author put on the dropzone before the machine ran. */
     #authoredDropzoneLabel: string | null = null;
@@ -56,6 +62,7 @@ export class NdFileUpload extends NdElement {
         connect: (service): FileUploadApi => connectFileUpload(service, normalizeProps),
         props: () => ({
             id: this.#machineId,
+            ids: this.#ids,
             name: this.getAttribute('name') ?? undefined,
             // The attribute is an accept list string (`image/*,.pdf`); the
             // machine normalizes it for the input's accept attribute.
@@ -104,6 +111,16 @@ export class NdFileUpload extends NdElement {
             this.querySelector<HTMLElement>('[data-part="dropzone"]')?.getAttribute('aria-label') ?? null;
         this.#ensureHiddenInput();
         this.#ensureItemGroup();
+        // Zag's root props spread onto the host, so an authored id would be
+        // rewritten to `file:<id>` without handing the machine the ids it
+        // should use. The hidden input and item ids stay generated.
+        this.#ids = {
+            root: authoredId(this),
+            dropzone: authoredId(this.querySelector('[data-part="dropzone"]')),
+            trigger: authoredId(this.querySelector('[data-part="trigger"]')),
+            label: authoredId(this.querySelector('[data-part="label"]')),
+            hiddenInput: authoredId(this.querySelector('[data-part="hidden-input"]')),
+        };
         this.#controller.start();
         const files = this.#controller.api?.acceptedFiles ?? [];
         this.dataset.value = files.map((file) => file.name).join(', ');
@@ -136,6 +153,15 @@ export class NdFileUpload extends NdElement {
     /** Removes every accepted file. */
     clear(): void {
         this.#controller.api?.clearFiles();
+    }
+
+    /**
+     * The accepted files, in selection order. This is the authoritative list
+     * for submission: it includes dropped files and reflects removals, while
+     * the hidden input only carries files chosen through the picker.
+     */
+    get files(): readonly File[] {
+        return this.#controller.api?.acceptedFiles ?? [];
     }
 
     #numberAttribute(name: string, fallback: number): number {

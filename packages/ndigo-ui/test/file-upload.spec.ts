@@ -61,6 +61,34 @@ describe('<nd-file-upload>', () => {
         expect(dropzone.hasAttribute('aria-label')).toBe(false);
     });
 
+    it('preserves authored ids and exposes the accepted files', async () => {
+        const upload = mountElement<NdFileUpload>(
+            'nd-file-upload',
+            `<label data-part="label" id="attachment-label">Attachments</label>
+             <div data-part="dropzone" id="attachment-dropzone">Drop files here.</div>
+             <button data-part="trigger" type="button" id="attachment-trigger">Choose files</button>
+             <button data-part="clear-trigger" type="button">Clear</button>`,
+            { id: 'attachment-upload', name: 'attachments', 'max-files': '3' }
+        );
+        await flush();
+
+        expect(upload.id).toBe('attachment-upload');
+        expect(document.getElementById('attachment-upload')).toBe(upload);
+        expect(getPart<HTMLElement>(upload, '[data-part="label"]').id).toBe('attachment-label');
+        expect(getPart<HTMLElement>(upload, '[data-part="dropzone"]').id).toBe('attachment-dropzone');
+        expect(getPart<HTMLElement>(upload, '[data-part="trigger"]').id).toBe('attachment-trigger');
+        expect(upload.files).toEqual([]);
+
+        const files = [makeFile('report.txt'), makeFile('notes.txt')];
+        select(upload, files);
+        await flush();
+        expect(upload.files).toEqual(files);
+
+        getPart<HTMLElement>(upload, '[data-part="clear-trigger"]').click();
+        await flush();
+        expect(upload.files).toEqual([]);
+    });
+
     it('restores an authored dropzone aria-label', async () => {
         const upload = mountElement<NdFileUpload>(
             'nd-file-upload',
