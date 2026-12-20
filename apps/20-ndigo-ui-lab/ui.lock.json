@@ -495,7 +495,7 @@
       "files": [
         {
           "target": "src/ui/nd-file-upload/README.md",
-          "sha256": "b5d4e13656def8dda2c1b39a214c220c396f79b5338748fe02e49842dfd3f4eb"
+          "sha256": "e8ee01dec5112a53d7265ecaf6e95d614a3a0926657fdc2da65d8572a68dad84"
         },
         {
           "target": "src/ui/nd-file-upload/nd-file-upload.css",
@@ -503,7 +503,7 @@
         },
         {
           "target": "src/ui/nd-file-upload/nd-file-upload.ts",
-          "sha256": "722e6c90ce3accccc91b3f60cc5f6e3cd722fb140f2daa111843225af4d5cece"
+          "sha256": "7b2ed6b55aa255357e6b40118c0a240bcc274dbfde2bee496f214b4b1dfc634e"
         }
       ],
       "installedAt": "2026-12-02T21:23:42.177Z",
