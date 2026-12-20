@@ -30,7 +30,7 @@
         },
         {
           "target": "src/ui/nd-dialog/nd-dialog.ts",
-          "sha256": "3310c9bc2c8299ae8dd27e8a0d04d836f69096505a95767bab084c7d416f964a"
+          "sha256": "1c74453fc6b8305a8f728a928f13969fc73ea45c996a764b233a32fdd991b911"
         }
       ],
       "installedAt": "2026-12-02T21:23:42.177Z"
