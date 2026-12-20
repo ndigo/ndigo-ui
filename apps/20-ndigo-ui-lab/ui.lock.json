@@ -6,6 +6,10 @@
       "type": "registry:lib",
       "files": [
         {
+          "target": "src/lib/README.md",
+          "sha256": "1edb70af0b9d4d5806cd707aeb2e40a8d2f32dca7a128480708493a8b19951c2"
+        },
+        {
           "target": "src/lib/base-element.ts",
           "sha256": "e8cf1d5a24d85e6293af9178d1b51ba4cf1b77ab969a6f8307a869ffd3c6f3fd"
         },
@@ -18,12 +22,17 @@
           "sha256": "6a298af62b01122adea3a480b6c04c2711035b5bd558c8187ee2e51572beb1d3"
         }
       ],
-      "installedAt": "2026-12-03T15:37:24.906Z"
+      "installedAt": "2026-12-03T15:37:24.906Z",
+      "readme": "src/lib/README.md"
     },
     "dialog": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-dialog/README.md",
+          "sha256": "56ba1597e8095d047cfc2ccff2ec62ccad59b5ff49336452dbb5521a7901fe09"
+        },
         {
           "target": "src/ui/nd-dialog/nd-dialog.css",
           "sha256": "78e416599a306a39f18e6867b93a92d3ab75bc99dac3a619d8c17762425ab783"
@@ -33,12 +42,17 @@
           "sha256": "1c74453fc6b8305a8f728a928f13969fc73ea45c996a764b233a32fdd991b911"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-dialog/README.md"
     },
     "menu": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-menu/README.md",
+          "sha256": "ccfa250b0c8050b176e972e2a77d225aa2d9ca2309de78d7bd51096198d5b08d"
+        },
         {
           "target": "src/ui/nd-menu/nd-menu.css",
           "sha256": "0e3e53b38170cfa0140301db93f6dafba3e4d30ed7220ac8eb4d22b5118f21d2"
@@ -48,12 +62,17 @@
           "sha256": "7bd77d26ad826e061cbcd5ebe25bd817b354e823453ed536ff197f05431e495e"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-menu/README.md"
     },
     "theme": {
       "registry": "../../registry.json",
       "type": "registry:theme",
       "files": [
+        {
+          "target": "styles/README.md",
+          "sha256": "63938491a393291db906acd4337ffc0569ec3b402c2aec1bd218f59b3bcdc1a2"
+        },
         {
           "target": "styles/ndigo-base.css",
           "sha256": "e470f161f8b97bc298da43e472929718be115589ef712369c34b3c359263a528"
@@ -63,23 +82,33 @@
           "sha256": "f39a3cb7100727730578d5ced6a040abddc2849cd2d8deeb10f929e74254916b"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "styles/README.md"
     },
     "button": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-button/README.md",
+          "sha256": "3254f615d36d69a5f76de5b2cee75d51a391408a2aafef15bc344473f3db9947"
+        },
+        {
           "target": "src/ui/nd-button/nd-button.css",
           "sha256": "87b9e9902c6c24cc591e60a98d9424cafe5f5f3a573e12fd356bdabb1cd29f26"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-button/README.md"
     },
     "app-shell": {
       "registry": "../../registry.json",
       "type": "registry:block",
       "files": [
+        {
+          "target": "src/components/app-shell/README.md",
+          "sha256": "1e0fc17fd58fc8bfe78b26f6a94fa40f7148c1412b3fa2eac4d957ff3356531c"
+        },
         {
           "target": "src/components/app-shell/app-shell.css",
           "sha256": "1c36b4f5f2863479311effbb1d4cbffbfc30bb9841eed32a1f7f16cd0c289014"
@@ -89,45 +118,65 @@
           "sha256": "8dcaa6bc4e5f510986a43272f8a907bf54759fd73a791d198114c3d18285ce60"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/components/app-shell/README.md"
     },
     "input": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-input/README.md",
+          "sha256": "704dcb494f6a6817048ef0289266bd1759c99270808e23efc945ecb6e893a3e2"
+        },
+        {
           "target": "src/ui/nd-input/nd-input.css",
           "sha256": "b49886938ba1dbab86cb3e2b441de47a212733946b6bc30d3ac7c935d3a1db02"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-input/README.md"
     },
     "field": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-field/README.md",
+          "sha256": "52239d7616dde8c1f67e7065eb5f9a59d7b856190977578f1b6431b75372aaaa"
+        },
+        {
           "target": "src/ui/nd-field/nd-field.css",
           "sha256": "771f7302c00ea28f7ae3ec62be0c48b6b5ee17978f4bfd71a517cb18b1ca06af"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-field/README.md"
     },
     "checkbox": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-checkbox/README.md",
+          "sha256": "be8f4869d2d59d7689d641ea9cd539a67e49003d99c74665245dd7255a5a2460"
+        },
+        {
           "target": "src/ui/nd-checkbox/nd-checkbox.css",
           "sha256": "71907535eb2f363fe4649c20d07a1d31b2ceabdd95715250c227c9fa58ae055b"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-checkbox/README.md"
     },
     "popover": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-popover/README.md",
+          "sha256": "2ff15eb89d41ce4aef32977679e125316c3f5cd09a3520ec43b022bafb88e2aa"
+        },
         {
           "target": "src/ui/nd-popover/nd-popover.css",
           "sha256": "1ed20c076b48d53598c2ec4e5080200306bb7d6887f47bccb915879ddfb18b54"
@@ -137,12 +186,17 @@
           "sha256": "a8b733c640edc20777116832958e310b1a417ed0e3a733ef08d9a899b1dcc039"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-popover/README.md"
     },
     "tooltip": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-tooltip/README.md",
+          "sha256": "a0b5d6960ca2c05a3f734ca0325451bc4a76d13c8d3b3993b44edf0678c5136d"
+        },
         {
           "target": "src/ui/nd-tooltip/nd-tooltip.css",
           "sha256": "252e886c73d7a2f8217834417cdf470fb1eae3041d30e846602f6b678909522b"
@@ -152,12 +206,17 @@
           "sha256": "6349ace31e22ef85c30b76884afd672e2e90bdc31df45e31f96313be242cfbc0"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-tooltip/README.md"
     },
     "tabs": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-tabs/README.md",
+          "sha256": "ad93ef38fbdf942e828d4ac2e0f028b6a6a74f3fba5a7e6aa77f0c7669a07de8"
+        },
         {
           "target": "src/ui/nd-tabs/nd-tabs.css",
           "sha256": "6ba2c5bb3d7cfadecb9836025b1549234f69c8c88a410ae409bce9e9f17caa03"
@@ -167,12 +226,17 @@
           "sha256": "687dcf1d49b5e0d64932b25f61b0a491301df0717c496f2e506d54ca78c5d740"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-tabs/README.md"
     },
     "accordion": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-accordion/README.md",
+          "sha256": "e13b8fc01fca5fa0f96d73c9ab2af583ad1049d12bfdfc4936ffef8525e488f8"
+        },
         {
           "target": "src/ui/nd-accordion/nd-accordion.css",
           "sha256": "456418e6228f2933a53d610c68bc15e09d8043c2e76ce0fc9d9b4a06d035ec52"
@@ -182,12 +246,17 @@
           "sha256": "7cedef05e513563ca97a8ad3bed584d3ee5ee525cf6cce626641085623376fb1"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-accordion/README.md"
     },
     "switch": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-switch/README.md",
+          "sha256": "0a253cfbd29554962a335a0f5f80a0037ae5ae26e5f8d782c2281c36044ed656"
+        },
         {
           "target": "src/ui/nd-switch/nd-switch.css",
           "sha256": "a249fba9ea393d2f616af8c400a8dc3c977441850ed67f2c7f5aa6f4e64268ec"
@@ -197,12 +266,17 @@
           "sha256": "0601a60c71834088170494d2127e9bef78a9ed63cf572c73901768c206aa57ad"
         }
       ],
-      "installedAt": "2026-12-03T15:37:24.906Z"
+      "installedAt": "2026-12-03T15:37:24.906Z",
+      "readme": "src/ui/nd-switch/README.md"
     },
     "slider": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-slider/README.md",
+          "sha256": "e61a7fa8e867d82aa128fe6222a725905870f36dd9f66c7a7ebab0bd60263078"
+        },
         {
           "target": "src/ui/nd-slider/nd-slider.css",
           "sha256": "d460522b7d6044429978464587d1a98f12028822b7243c5335fca009558d2fe7"
@@ -212,12 +286,17 @@
           "sha256": "a1a63dd677da5f8cd918c8e7a70b92910ad3d4b489e87f6b953d8ef5e49ba4f5"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-slider/README.md"
     },
     "toast": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-toast/README.md",
+          "sha256": "dabad8c6900a98e53c58634c5cfcda64a8cc9952c754ed4ca5d87fe27492873f"
+        },
         {
           "target": "src/ui/nd-toast/nd-toast.css",
           "sha256": "33013d2d7617722a1b4bf7c944bf451021981b251add303bef3882497912315f"
@@ -227,12 +306,17 @@
           "sha256": "1dda57d191380b43473a0e69a9431c66cbbcceba802b8e40f302cc8d4f16d1cc"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-toast/README.md"
     },
     "select": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-select/README.md",
+          "sha256": "7c4e483318e224f6f2970047b1146689d6f8de0cc03c2cb5485ade7f3822019d"
+        },
         {
           "target": "src/ui/nd-select/nd-select.css",
           "sha256": "769deafd1886ae684b1021e30f06a44317c7b917fb66ca0814a2ffc23ba626c6"
@@ -242,12 +326,17 @@
           "sha256": "d766793e48b4b7a066dcf8aa1e7c69e6702cf0d43c792ccb7ecccd2fcb191590"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-select/README.md"
     },
     "combobox": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-combobox/README.md",
+          "sha256": "64715eb32c39022e13aacf953b8a3424c10f4839472762cfe7201644d1632a4c"
+        },
         {
           "target": "src/ui/nd-combobox/nd-combobox.css",
           "sha256": "a615da11bcc5679b5e927a3f5ce07d4fa5bcd001722e8951774ecdb8a0f6cd26"
@@ -257,12 +346,17 @@
           "sha256": "d0b8e979f798ac48629db419065b6f7e524f33d7ece4b2d3f1ea4843a4e1076a"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-combobox/README.md"
     },
     "drawer": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-drawer/README.md",
+          "sha256": "7c1692642a0228319db553ed6d460b5bc2f4c3bcc1ecac6fa81fce56f0b0dc20"
+        },
         {
           "target": "src/ui/nd-drawer/nd-drawer.css",
           "sha256": "9d411c1956b9023a4e2b2fe6029655c9b9c341e3439c0bdfba6c430d66f2b1da"
@@ -272,12 +366,17 @@
           "sha256": "9ec941f7fb19fc2dbc45f8b01feea2f947299d099d92d3b710476a211d23635b"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-drawer/README.md"
     },
     "command": {
       "registry": "../../registry.json",
       "type": "registry:block",
       "files": [
+        {
+          "target": "src/components/command/README.md",
+          "sha256": "6c0648bf3255bcb6527668f51ed73bebc0c7e82f3b94152cae3f2986c2ed8734"
+        },
         {
           "target": "src/components/command/command.css",
           "sha256": "adb50e62ec04a39320d02cba050d0b4f5c5ed17b0a1a7df44a24b640ec5f3f4b"
@@ -291,12 +390,17 @@
           "sha256": "18c32c751f9f8c756a3ec68967066471e2e4d3016111a6fd3b7d49beb4989400"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/components/command/README.md"
     },
     "date-picker": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-date-picker/README.md",
+          "sha256": "d87142770237397641e6719d758b57823c4c4a7e0ec8c6e22130c905d54d7097"
+        },
         {
           "target": "src/ui/nd-date-picker/nd-date-picker.css",
           "sha256": "cea7163fa2c0c76680b15bde1eeea11eaa0167660d3238fe25f971c696fce9ac"
@@ -306,12 +410,17 @@
           "sha256": "6d0bc7d2e6519e2982c1290cd8102544b667a6c9928dcf2feaf58341fbedc914"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-date-picker/README.md"
     },
     "scroll-area": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-scroll-area/README.md",
+          "sha256": "55ab67c030c6a0dcc2eaf65ae53940fc71fd9aac4295bec78be161a381d06984"
+        },
         {
           "target": "src/ui/nd-scroll-area/nd-scroll-area.css",
           "sha256": "df9c23743140e11458a3acd583af5afcf1aedc2f9c7a32c62eb6f364f2907eb0"
@@ -321,23 +430,33 @@
           "sha256": "a382ff17748cca4f6b8bb81d35959a339abbb8a8762a6d0a94e8f992b40425ac"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-scroll-area/README.md"
     },
     "pagination": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-pagination/README.md",
+          "sha256": "9823d516816476dab46fed84081e1385ae73ba0cc0dd8bca7c74c33ef2269ddc"
+        },
+        {
           "target": "src/ui/nd-pagination/nd-pagination.css",
           "sha256": "e14a94e2479d6421ece109e89c568d459f91f804c0f5140afb1f3da12872db7b"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-pagination/README.md"
     },
     "navigation-menu": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-navigation-menu/README.md",
+          "sha256": "7681399d0c6cd4b663ef8223e73d0f9eb5357db253e9fd063c4b842b463ac559"
+        },
         {
           "target": "src/ui/nd-navigation-menu/nd-navigation-menu.css",
           "sha256": "1f09757f7ee258d785be25844de12509268af0a46cbe8a7657b22b3f48afd572"
@@ -347,12 +466,17 @@
           "sha256": "d7dd81e9560ac8be4bed23b0c13a600eba233872b21330b64baef6b7e87c8011"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-navigation-menu/README.md"
     },
     "tags-input": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-tags-input/README.md",
+          "sha256": "d54189cc994f5a3f341b0345d7898fb215608dc9ada97ae7b9aeba99891070b6"
+        },
         {
           "target": "src/ui/nd-tags-input/nd-tags-input.css",
           "sha256": "a1eab892edfc24cf06a9ada13d5c5c34f78b8993b3604776f5015889c31f53eb"
@@ -362,12 +486,17 @@
           "sha256": "92bfdaa5f07da4cd52ecf652a941265455320b5ef97d304304d4beabc4407bb5"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-tags-input/README.md"
     },
     "file-upload": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-file-upload/README.md",
+          "sha256": "b5d4e13656def8dda2c1b39a214c220c396f79b5338748fe02e49842dfd3f4eb"
+        },
         {
           "target": "src/ui/nd-file-upload/nd-file-upload.css",
           "sha256": "4fd7b4d1d63c3c48a32362602969740948e236b1ebda53d96f9504bbc937936c"
@@ -377,23 +506,33 @@
           "sha256": "722e6c90ce3accccc91b3f60cc5f6e3cd722fb140f2daa111843225af4d5cece"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-file-upload/README.md"
     },
     "table": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-table/README.md",
+          "sha256": "f2766d617374ef958b47f68f4b140205de1d4c0b829129ee552853970a2a5e63"
+        },
+        {
           "target": "src/ui/nd-table/nd-table.css",
           "sha256": "9e022d08099a8b31e4afa39ce54374071e4adbe0ec4853b7e8c14a5a2d710426"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-table/README.md"
     },
     "data-table": {
       "registry": "../../registry.json",
       "type": "registry:block",
       "files": [
+        {
+          "target": "src/components/data-table/README.md",
+          "sha256": "c26e45922b5f0184f1b076ac13924789eb1f0c800d904b547414705b12d76de4"
+        },
         {
           "target": "src/components/data-table/data-table.css",
           "sha256": "56782ac49d9a27c64fd6c5cf52397f76c5da5c692f03b4252c413c97d6db1ea9"
@@ -407,34 +546,49 @@
           "sha256": "011d1a66ea894ceea0f0e6c82b77ad9a8000739c4187cb13cef4078182a11c59"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/components/data-table/README.md"
     },
     "alert": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-alert/README.md",
+          "sha256": "54f0e9fb4c8d2dbbbd33acb3e5be30b21b3310b9f422b3e76753cdae5b0b681c"
+        },
+        {
           "target": "src/ui/nd-alert/nd-alert.css",
           "sha256": "4dc4bbcc9384487d73770545dfaa796c1adafb951dc2aa99273e22feeee80795"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-alert/README.md"
     },
     "badge": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-badge/README.md",
+          "sha256": "1c36891f45813014db4bdf1433bc47d77c7ea642bc4cc741cc82e2812046cc8b"
+        },
+        {
           "target": "src/ui/nd-badge/nd-badge.css",
           "sha256": "480c89e4abb4f0f66ddcc04593deb7d180097cc4993d576b0e519af2a1655a00"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-badge/README.md"
     },
     "card": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-card/README.md",
+          "sha256": "518f74d00013e131b2afc10a99bbdcf745da2d3e2248d31f9de107df651d7372"
+        },
         {
           "target": "src/ui/nd-card/nd-card.css",
           "sha256": "77a968c05cdd3815d0c7a65d8d5ed9e11c9db2897f5d56962756a0e01e9e4c0f"
@@ -444,100 +598,145 @@
           "sha256": "df040612d3db255b680555330675031db61d3eafc300443c11ed7e09e272dc0f"
         }
       ],
-      "installedAt": "2026-12-03T14:39:32.966Z"
+      "installedAt": "2026-12-03T14:39:32.966Z",
+      "readme": "src/ui/nd-card/README.md"
     },
     "separator": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-separator/README.md",
+          "sha256": "4c2aef28e175ae50446366dc7ad1da8c75e8a78372a8e9c21cc3c56ad5ab9ba4"
+        },
+        {
           "target": "src/ui/nd-separator/nd-separator.css",
           "sha256": "c07ba5f164c07879bd2a045dbd7136064929618bca212318934e6e416221e629"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-separator/README.md"
     },
     "skeleton": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-skeleton/README.md",
+          "sha256": "0c5a03df442fdca7bc3f52583634b812ddc317f3d436cb4399892886a9e54ac9"
+        },
+        {
           "target": "src/ui/nd-skeleton/nd-skeleton.css",
           "sha256": "e93955bb107ca473089feceb17ad03302a72dfbe8cc39dfa1392c8c368a2fd7c"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-skeleton/README.md"
     },
     "spinner": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-spinner/README.md",
+          "sha256": "a4ae85773083c023abb364748532e7715bb5b04f7cef5387ed069cc3a11e6c05"
+        },
+        {
           "target": "src/ui/nd-spinner/nd-spinner.css",
           "sha256": "da335399cf2f22cc1ec436cf24fe52f4e3dfd38c161a3e5d3cfdc46f3c6c2904"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-spinner/README.md"
     },
     "breadcrumb": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-breadcrumb/README.md",
+          "sha256": "d09269a00c25505838769918ebdc5bbed721c1cb28a66b17abf68c15f5a25769"
+        },
+        {
           "target": "src/ui/nd-breadcrumb/nd-breadcrumb.css",
           "sha256": "e028eb3c4ce14d8c1c8c325be5b3ab8b2d08acba62dce4be175fc6404ec29496"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-breadcrumb/README.md"
     },
     "kbd": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-kbd/README.md",
+          "sha256": "89f50009511b38adf4bc77b7d1f4d64fdd3ac1fdc2bf334e7f51e852873c4b52"
+        },
+        {
           "target": "src/ui/nd-kbd/nd-kbd.css",
           "sha256": "cdb3bb3988321cf9b3eb33be9e4624d0e5fada816450e8eaf1dc4c9dc7de037f"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-kbd/README.md"
     },
     "aspect-ratio": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-aspect-ratio/README.md",
+          "sha256": "2f8cc3bbdb987e1c5824ea40fb7245b06d5ef558697caf3a862bd36d266aa62b"
+        },
+        {
           "target": "src/ui/nd-aspect-ratio/nd-aspect-ratio.css",
           "sha256": "f8c2c58ca82127459aa415fe5cc124ef6b5f457d8d08486db16c6a7f0827641c"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-aspect-ratio/README.md"
     },
     "item": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-item/README.md",
+          "sha256": "b3eccd081709854b0884d7f0d5417aceb48e77130e5c2046cd89ce2b9430cd86"
+        },
+        {
           "target": "src/ui/nd-item/nd-item.css",
           "sha256": "660434225a0deb2e1314d6fdb4d7b9b0c7f0c2e9b727f951b89b5d806094e37a"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-item/README.md"
     },
     "typography": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
         {
+          "target": "src/ui/nd-typography/README.md",
+          "sha256": "69c912ea658492b364669d7312eccedb55fb29edea1b07d9401fbb6cee5f8e92"
+        },
+        {
           "target": "src/ui/nd-typography/nd-typography.css",
           "sha256": "a0390835b1f4c924dcf4ade0ff5e56833f53f5c4f153d743dc67482978738e57"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/ui/nd-typography/README.md"
     },
     "code-block": {
       "registry": "../../registry.json",
       "type": "registry:block",
       "files": [
+        {
+          "target": "src/components/code-block/README.md",
+          "sha256": "f0817b7f742286808ebb35f9da03a0cd4324d8c8ec8355b31804688a825c5dd9"
+        },
         {
           "target": "src/components/code-block/code-block.css",
           "sha256": "4bc252961cfcb362f498cef7f2fba45b114866585ea4c6c6f7067903f0964486"
@@ -551,12 +750,17 @@
           "sha256": "148c42b27e1018ae0d0119aa5fb99ef6438d650e20c53ca29038ac4f635dd74c"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/components/code-block/README.md"
     },
     "sidebar": {
       "registry": "../../registry.json",
       "type": "registry:block",
       "files": [
+        {
+          "target": "src/components/sidebar/README.md",
+          "sha256": "f6756b14224eed4574ba14d41baecc9be256cc836cc8e5be24310a4a70829834"
+        },
         {
           "target": "src/components/sidebar/sidebar.css",
           "sha256": "e9386db4e3ebcaf32bedd120ce833aa4b66db610d71e85281e53dcf5f06c9b7f"
@@ -566,12 +770,17 @@
           "sha256": "f86de7f07b065e01c18875b8e2fc9be6623209a93097c093fb75714efe39a816"
         }
       ],
-      "installedAt": "2026-12-02T21:23:42.177Z"
+      "installedAt": "2026-12-02T21:23:42.177Z",
+      "readme": "src/components/sidebar/README.md"
     },
     "a2ui-surface": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-a2ui-surface/README.md",
+          "sha256": "83b76e2648993e8f65a4c8ad5b3381f99cedafea854d1153eca3f6592a6c4338"
+        },
         {
           "target": "src/ui/nd-a2ui-surface/component-map.ts",
           "sha256": "deabc5a43ca7d118d6b731d2f7125cdd42905416ffacd5951f9686d9cfc95c05"
@@ -581,12 +790,17 @@
           "sha256": "32bc64ed39eec02b56e7c683cd83d825321ff6cf150a461790234d2e95188f09"
         }
       ],
-      "installedAt": "2026-12-03T15:37:24.906Z"
+      "installedAt": "2026-12-03T15:37:24.906Z",
+      "readme": "src/ui/nd-a2ui-surface/README.md"
     },
     "text": {
       "registry": "../../registry.json",
       "type": "registry:ui",
       "files": [
+        {
+          "target": "src/ui/nd-text/README.md",
+          "sha256": "bc8afd588de27f00e55bc0df93e1f3c0207f325f6dd33a310981711a0ef7aa73"
+        },
         {
           "target": "src/ui/nd-text/nd-text.css",
           "sha256": "a9019cbdf71139799ed0f192439d800b596b8a58778f72aa79b06cb010dfee65"
@@ -596,7 +810,8 @@
           "sha256": "e1089d78e90bd2ccd9b0ee86145b200e23cf9d870dc635d00aef67c3c55ac2bd"
         }
       ],
-      "installedAt": "2026-12-03T14:39:32.966Z"
+      "installedAt": "2026-12-03T14:39:32.966Z",
+      "readme": "src/ui/nd-text/README.md"
     }
   }
 }
