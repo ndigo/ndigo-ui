@@ -35,6 +35,10 @@ short form with body markup alone also works.
 | `description`   | any      | Described by `aria-describedby`                           |
 | `close-trigger` | `button` | Closes the dialog                                         |
 
+Authored `id` attributes on any part are preserved and used in the ARIA wiring
+(`aria-controls`, `aria-labelledby`, and `aria-describedby`), so an application
+can keep addressing its parts by the ids it already owns.
+
 ## Attributes
 
 | Attribute       | Type      | Description                                     |

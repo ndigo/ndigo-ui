@@ -35,6 +35,41 @@ describe('<nd-dialog>', () => {
         expect(dialog.querySelector('[data-part="positioner"]')).not.toBeNull();
     });
 
+    it('preserves authored ids on parts and wires ARIA to them', async () => {
+        const dialog = mountElement<NdDialog>(
+            'nd-dialog',
+            `<button data-part="trigger" id="detail-trigger">Open</button>
+             <div data-part="content" id="detail-content">
+                 <h2 data-part="title" id="detail-title">Details</h2>
+                 <p data-part="description" id="detail-description">More information.</p>
+                 <button data-part="close-trigger" id="detail-close">Close</button>
+             </div>`,
+            { id: 'detail-dialog' }
+        );
+        await flush();
+
+        const trigger = getPart<HTMLElement>(dialog, '[data-part="trigger"]');
+        const content = getPart<HTMLElement>(dialog, '[data-part="content"]');
+        const title = getPart<HTMLElement>(dialog, '[data-part="title"]');
+        const description = getPart<HTMLElement>(dialog, '[data-part="description"]');
+        const close = getPart<HTMLElement>(dialog, '[data-part="close-trigger"]');
+
+        expect(trigger.id).toBe('detail-trigger');
+        expect(content.id).toBe('detail-content');
+        expect(title.id).toBe('detail-title');
+        expect(description.id).toBe('detail-description');
+        expect(close.id).toBe('detail-close');
+        expect(document.getElementById('detail-title')).toBe(title);
+        expect(trigger.getAttribute('aria-controls')).toBe('detail-content');
+        expect(content.getAttribute('aria-labelledby')).toBe('detail-title');
+        expect(content.getAttribute('aria-describedby')).toBe('detail-description');
+
+        trigger.click();
+        await flush();
+        expect(title.id).toBe('detail-title');
+        expect(content.getAttribute('aria-labelledby')).toBe('detail-title');
+    });
+
     it('opens on trigger click and moves focus inside', async () => {
         const dialog = mountElement<NdDialog>('nd-dialog', MARKUP);
         await flush();

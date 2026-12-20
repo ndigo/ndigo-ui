@@ -72,7 +72,7 @@
           "target": "@ui/nd-dialog/nd-dialog.css"
         }
       ],
-      "docs": "`<nd-dialog>` with `trigger`, `content`, `title`, `description`, and `close-trigger` parts. Emits `nd-open-change`."
+      "docs": "`<nd-dialog>` with `trigger`, `content`, `title`, `description`, and `close-trigger` parts; authored ids are preserved. Emits `nd-open-change`."
     },
     {
       "name": "menu",

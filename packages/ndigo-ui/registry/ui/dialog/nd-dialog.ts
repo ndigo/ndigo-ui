@@ -7,7 +7,7 @@
  * body markup on its own.
  */
 import { connect as connectDialog, machine as dialogMachine } from '@zag-js/dialog';
-import type { Api as DialogApi } from '@zag-js/dialog';
+import type { Api as DialogApi, ElementIds } from '@zag-js/dialog';
 import { normalizeProps, spreadProps } from '@zag-js/vanilla';
 import { defineElement, NdElement } from '@/lib/base-element';
 import { createZagElement } from '@/lib/zag-element';
@@ -17,15 +17,22 @@ const DEFAULT_TRIGGER_LABEL = 'Open dialog';
 
 let nextId = 0;
 
+function authoredId(element: Element | null | undefined): string | undefined {
+    const id = element?.getAttribute('id');
+    return id === null || id === undefined || id.length === 0 ? undefined : id;
+}
+
 export class NdDialog extends NdElement {
     static observedAttributes = ['open'];
 
     #machineId = '';
+    #ids: ElementIds = {};
     #controller = createZagElement({
         machine: dialogMachine,
         connect: (service) => connectDialog(service, normalizeProps),
         props: () => ({
             id: this.#machineId,
+            ids: this.#ids,
             open: this.hasAttribute('open'),
             initialFocusEl: this.#initialFocusElement(),
             onOpenChange: (details) => {
@@ -39,7 +46,19 @@ export class NdDialog extends NdElement {
 
     protected onConnect(): void {
         this.#machineId ||= this.id || `nd-dialog-${++nextId}`;
-        ensureOverlayStructure(this, { triggerLabel: DEFAULT_TRIGGER_LABEL, backdrop: true });
+        const { trigger, backdrop, positioner, content } = ensureOverlayStructure(this, {
+            triggerLabel: DEFAULT_TRIGGER_LABEL,
+            backdrop: true,
+        });
+        this.#ids = {
+            trigger: authoredId(trigger),
+            backdrop: authoredId(backdrop),
+            positioner: authoredId(positioner),
+            content: authoredId(content),
+            title: authoredId(ownContentPart(content, 'title')),
+            description: authoredId(ownContentPart(content, 'description')),
+            closeTrigger: authoredId(ownContentPart(content, 'close-trigger')),
+        };
         this.#controller.start();
     }
 
