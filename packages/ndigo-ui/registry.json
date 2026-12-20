@@ -20,6 +20,11 @@
           "path": "theme/base.css",
           "type": "registry:file",
           "target": "styles/ndigo-base.css"
+        },
+        {
+          "path": "tokens/README.md",
+          "type": "registry:file",
+          "target": "styles/README.md"
         }
       ],
       "docs": "Import `styles/ndigo-tokens.css` before the base layer. Built-in themes: `ndigo-dark` (default), `ndigo-light`, `solarized-dark`, `solarized-light`, `high-contrast-dark`, `high-contrast-light` (legacy `dark`/`light` alias the Ndigo themes). Set `data-theme` to switch; unset follows the operating system for the default Ndigo palette."
@@ -47,6 +52,11 @@
           "path": "registry/base/structure-element.ts",
           "type": "registry:lib",
           "target": "@lib/structure-element.ts"
+        },
+        {
+          "path": "registry/base/README.md",
+          "type": "registry:file",
+          "target": "@lib/README.md"
         }
       ],
       "docs": "Copy-in foundation for `<nd-*>` elements: the `NdElement` lifecycle base and `createZagElement`."
@@ -70,6 +80,11 @@
           "path": "registry/ui/dialog/nd-dialog.css",
           "type": "registry:file",
           "target": "@ui/nd-dialog/nd-dialog.css"
+        },
+        {
+          "path": "registry/ui/dialog/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-dialog/README.md"
         }
       ],
       "docs": "`<nd-dialog>` with `trigger`, `content`, `title`, `description`, and `close-trigger` parts; authored ids are preserved. Emits `nd-open-change`."
@@ -93,6 +108,11 @@
           "path": "registry/ui/menu/nd-menu.css",
           "type": "registry:file",
           "target": "@ui/nd-menu/nd-menu.css"
+        },
+        {
+          "path": "registry/ui/menu/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-menu/README.md"
         }
       ],
       "docs": "`<nd-menu>` with `trigger`, `content`, `item`, and `separator` parts. Emits `nd-select` and `nd-open-change`."
@@ -109,6 +129,11 @@
           "path": "registry/ui/button/nd-button.css",
           "type": "registry:file",
           "target": "@ui/nd-button/nd-button.css"
+        },
+        {
+          "path": "registry/ui/button/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-button/README.md"
         }
       ],
       "docs": "Apply `nd-button` to a native `<button>` (or `<a href>` for navigation). Variants: primary, secondary, ghost, danger; sizes: sm, md, lg."
@@ -131,6 +156,11 @@
           "path": "registry/blocks/app-shell/app-shell.css",
           "type": "registry:file",
           "target": "@components/app-shell/app-shell.css"
+        },
+        {
+          "path": "registry/blocks/app-shell/README.md",
+          "type": "registry:file",
+          "target": "@components/app-shell/README.md"
         }
       ],
       "docs": "Copy the markup into a layout and replace the `<main>` contents; keep the skip link first and the landmarks unique."
@@ -147,6 +177,11 @@
           "path": "registry/ui/input/nd-input.css",
           "type": "registry:file",
           "target": "@ui/nd-input/nd-input.css"
+        },
+        {
+          "path": "registry/ui/input/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-input/README.md"
         }
       ],
       "docs": "Apply `nd-input` to a native `<input>` and `nd-textarea` to a `<textarea>`; pair with a `label` and `aria-describedby`."
@@ -164,6 +199,11 @@
           "path": "registry/ui/field/nd-field.css",
           "type": "registry:file",
           "target": "@ui/nd-field/nd-field.css"
+        },
+        {
+          "path": "registry/ui/field/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-field/README.md"
         }
       ],
       "docs": "Wrap a labelled control in `nd-field`; use `nd-label`, `nd-help`, and `nd-error`, and `aria-invalid` for the state."
@@ -180,6 +220,11 @@
           "path": "registry/ui/checkbox/nd-checkbox.css",
           "type": "registry:file",
           "target": "@ui/nd-checkbox/nd-checkbox.css"
+        },
+        {
+          "path": "registry/ui/checkbox/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-checkbox/README.md"
         }
       ],
       "docs": "Apply `nd-checkbox`/`nd-radio` to native controls; use `nd-choice` rows and a `nd-choice-group` fieldset."
@@ -203,9 +248,14 @@
           "path": "registry/ui/popover/nd-popover.css",
           "type": "registry:file",
           "target": "@ui/nd-popover/nd-popover.css"
+        },
+        {
+          "path": "registry/ui/popover/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-popover/README.md"
         }
       ],
-      "docs": "`<nd-popover>` \u2014 see the item README for parts, events, and keyboard behaviour."
+      "docs": "`<nd-popover>` — see the item README for parts, events, and keyboard behaviour."
     },
     {
       "name": "tooltip",
@@ -226,9 +276,14 @@
           "path": "registry/ui/tooltip/nd-tooltip.css",
           "type": "registry:file",
           "target": "@ui/nd-tooltip/nd-tooltip.css"
+        },
+        {
+          "path": "registry/ui/tooltip/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-tooltip/README.md"
         }
       ],
-      "docs": "`<nd-tooltip>` \u2014 see the item README for parts, events, and keyboard behaviour."
+      "docs": "`<nd-tooltip>` — see the item README for parts, events, and keyboard behaviour."
     },
     {
       "name": "tabs",
@@ -249,9 +304,14 @@
           "path": "registry/ui/tabs/nd-tabs.css",
           "type": "registry:file",
           "target": "@ui/nd-tabs/nd-tabs.css"
+        },
+        {
+          "path": "registry/ui/tabs/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-tabs/README.md"
         }
       ],
-      "docs": "`<nd-tabs>` \u2014 see the item README for parts, events, and keyboard behaviour."
+      "docs": "`<nd-tabs>` — see the item README for parts, events, and keyboard behaviour."
     },
     {
       "name": "accordion",
@@ -272,9 +332,14 @@
           "path": "registry/ui/accordion/nd-accordion.css",
           "type": "registry:file",
           "target": "@ui/nd-accordion/nd-accordion.css"
+        },
+        {
+          "path": "registry/ui/accordion/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-accordion/README.md"
         }
       ],
-      "docs": "`<nd-accordion>` \u2014 see the item README for parts, events, and keyboard behaviour."
+      "docs": "`<nd-accordion>` — see the item README for parts, events, and keyboard behaviour."
     },
     {
       "name": "switch",
@@ -295,6 +360,11 @@
           "path": "registry/ui/switch/nd-switch.css",
           "type": "registry:file",
           "target": "@ui/nd-switch/nd-switch.css"
+        },
+        {
+          "path": "registry/ui/switch/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-switch/README.md"
         }
       ],
       "docs": "`<nd-switch>` builds the label/input/control/thumb from text markup; emits `nd-checked-change`."
@@ -318,6 +388,11 @@
           "path": "registry/ui/slider/nd-slider.css",
           "type": "registry:file",
           "target": "@ui/nd-slider/nd-slider.css"
+        },
+        {
+          "path": "registry/ui/slider/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-slider/README.md"
         }
       ],
       "docs": "`<nd-slider>` provides track/range/thumb parts, `setValue()`, and keyboard steps; emits `nd-value-change`."
@@ -339,6 +414,11 @@
           "path": "registry/ui/toast/nd-toast.css",
           "type": "registry:file",
           "target": "@ui/nd-toast/nd-toast.css"
+        },
+        {
+          "path": "registry/ui/toast/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-toast/README.md"
         }
       ],
       "docs": "`<nd-toast>` is a native-first live region with `show()`/`hide()` and an optional duration; emits `nd-open-change`."
@@ -362,6 +442,11 @@
           "path": "registry/ui/select/nd-select.css",
           "type": "registry:file",
           "target": "@ui/nd-select/nd-select.css"
+        },
+        {
+          "path": "registry/ui/select/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-select/README.md"
         }
       ],
       "docs": "`<nd-select>` derives its collection from `[data-part=\"item\"][data-value]` markup and rebuilds it when items change; see the item README."
@@ -385,6 +470,11 @@
           "path": "registry/ui/combobox/nd-combobox.css",
           "type": "registry:file",
           "target": "@ui/nd-combobox/nd-combobox.css"
+        },
+        {
+          "path": "registry/ui/combobox/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-combobox/README.md"
         }
       ],
       "docs": "`<nd-combobox>` derives its collection from `[data-part=\"item\"][data-value]` markup; see the item README."
@@ -408,6 +498,11 @@
           "path": "registry/ui/drawer/nd-drawer.css",
           "type": "registry:file",
           "target": "@ui/nd-drawer/nd-drawer.css"
+        },
+        {
+          "path": "registry/ui/drawer/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-drawer/README.md"
         }
       ],
       "docs": "`<nd-drawer>` shares the dialog machine; set `placement` to `end`, `start`, `bottom`, or `top`."
@@ -435,6 +530,11 @@
           "path": "registry/blocks/command/command.ts",
           "type": "registry:file",
           "target": "@components/command/command.ts"
+        },
+        {
+          "path": "registry/blocks/command/README.md",
+          "type": "registry:file",
+          "target": "@components/command/README.md"
         }
       ],
       "docs": "Copy the block and initialize it with `initCommandPalette(document)`; Cmd/Ctrl+K opens the palette and `nd-command` reports the selection."
@@ -458,6 +558,11 @@
           "path": "registry/ui/date-picker/nd-date-picker.css",
           "type": "registry:file",
           "target": "@ui/nd-date-picker/nd-date-picker.css"
+        },
+        {
+          "path": "registry/ui/date-picker/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-date-picker/README.md"
         }
       ],
       "docs": "`<nd-date-picker>` submits an ISO value through a hidden input; see the item README for the grid and keyboard contract."
@@ -481,6 +586,11 @@
           "path": "registry/ui/scroll-area/nd-scroll-area.css",
           "type": "registry:file",
           "target": "@ui/nd-scroll-area/nd-scroll-area.css"
+        },
+        {
+          "path": "registry/ui/scroll-area/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-scroll-area/README.md"
         }
       ],
       "docs": "`<nd-scroll-area>` wraps authored content in root/viewport/content and renders both scrollbars; give it a block size."
@@ -497,6 +607,11 @@
           "path": "registry/ui/pagination/nd-pagination.css",
           "type": "registry:file",
           "target": "@ui/nd-pagination/nd-pagination.css"
+        },
+        {
+          "path": "registry/ui/pagination/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-pagination/README.md"
         }
       ],
       "docs": "Use a labelled `<nav>` with `.nd-pagination__list`; the current page is `aria-current=\"page\"` and unavailable edges are `aria-disabled` spans."
@@ -520,6 +635,11 @@
           "path": "registry/ui/navigation-menu/nd-navigation-menu.css",
           "type": "registry:file",
           "target": "@ui/nd-navigation-menu/nd-navigation-menu.css"
+        },
+        {
+          "path": "registry/ui/navigation-menu/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-navigation-menu/README.md"
         }
       ],
       "docs": "`<nd-navigation-menu>` is the root; author list/item/trigger/content/link parts and mark the current page with `aria-current`."
@@ -543,6 +663,11 @@
           "path": "registry/ui/tags-input/nd-tags-input.css",
           "type": "registry:file",
           "target": "@ui/nd-tags-input/nd-tags-input.css"
+        },
+        {
+          "path": "registry/ui/tags-input/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-tags-input/README.md"
         }
       ],
       "docs": "`<nd-tags-input>` generates chips from the machine value; the hidden input joins tags with `\", \"`."
@@ -566,6 +691,11 @@
           "path": "registry/ui/file-upload/nd-file-upload.css",
           "type": "registry:file",
           "target": "@ui/nd-file-upload/nd-file-upload.css"
+        },
+        {
+          "path": "registry/ui/file-upload/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-file-upload/README.md"
         }
       ],
       "docs": "`<nd-file-upload>` renders a dropzone and file list; the machine owns validation, the hidden input, and accepted files."
@@ -582,6 +712,11 @@
           "path": "registry/ui/table/nd-table.css",
           "type": "registry:file",
           "target": "@ui/nd-table/nd-table.css"
+        },
+        {
+          "path": "registry/ui/table/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-table/README.md"
         }
       ],
       "docs": "Wrap `.nd-table` in `.nd-table-wrap`; put `aria-sort` on sortable `<th>` and `data-numeric` on aligned cells."
@@ -609,6 +744,11 @@
           "path": "registry/blocks/data-table/data-table.ts",
           "type": "registry:file",
           "target": "@components/data-table/data-table.ts"
+        },
+        {
+          "path": "registry/blocks/data-table/README.md",
+          "type": "registry:file",
+          "target": "@components/data-table/README.md"
         }
       ],
       "docs": "Copy the block and call `initDataTable(document)`; sorting, page-local selection, and pagination stay client-side."
@@ -625,6 +765,11 @@
           "path": "registry/ui/alert/nd-alert.css",
           "type": "registry:file",
           "target": "@ui/nd-alert/nd-alert.css"
+        },
+        {
+          "path": "registry/ui/alert/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-alert/README.md"
         }
       ],
       "docs": "Use `.nd-alert` with `data-variant` and a `role=\"status\"` or `role=\"alert\"`; the icon and text carry the meaning."
@@ -641,6 +786,11 @@
           "path": "registry/ui/badge/nd-badge.css",
           "type": "registry:file",
           "target": "@ui/nd-badge/nd-badge.css"
+        },
+        {
+          "path": "registry/ui/badge/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-badge/README.md"
         }
       ],
       "docs": "Apply `.nd-badge` and `data-variant` to a short text element; do not use color alone to convey state."
@@ -662,6 +812,11 @@
           "path": "registry/ui/card/nd-card.ts",
           "type": "registry:ui",
           "target": "@ui/nd-card/nd-card.ts"
+        },
+        {
+          "path": "registry/ui/card/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-card/README.md"
         }
       ],
       "docs": "Compose `.nd-card` with optional `.nd-card__media`/`__header`/`__content`/`__footer`; keep a real link or button inside."
@@ -678,6 +833,11 @@
           "path": "registry/ui/separator/nd-separator.css",
           "type": "registry:file",
           "target": "@ui/nd-separator/nd-separator.css"
+        },
+        {
+          "path": "registry/ui/separator/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-separator/README.md"
         }
       ],
       "docs": "Use `<hr class=\"nd-separator\">` for thematic breaks; for vertical rules add `data-orientation=\"vertical\"` and `role=\"separator\"`."
@@ -694,6 +854,11 @@
           "path": "registry/ui/skeleton/nd-skeleton.css",
           "type": "registry:file",
           "target": "@ui/nd-skeleton/nd-skeleton.css"
+        },
+        {
+          "path": "registry/ui/skeleton/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-skeleton/README.md"
         }
       ],
       "docs": "Wrap `.nd-skeleton` shapes in `aria-hidden=\"true\"` and announce loading separately."
@@ -710,6 +875,11 @@
           "path": "registry/ui/spinner/nd-spinner.css",
           "type": "registry:file",
           "target": "@ui/nd-spinner/nd-spinner.css"
+        },
+        {
+          "path": "registry/ui/spinner/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-spinner/README.md"
         }
       ],
       "docs": "Give `.nd-spinner` `role=\"status\"` and an accessible name; pair it with visible loading text for longer waits."
@@ -726,6 +896,11 @@
           "path": "registry/ui/breadcrumb/nd-breadcrumb.css",
           "type": "registry:file",
           "target": "@ui/nd-breadcrumb/nd-breadcrumb.css"
+        },
+        {
+          "path": "registry/ui/breadcrumb/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-breadcrumb/README.md"
         }
       ],
       "docs": "Use a labelled `<nav>` with an ordered list; mark the last item `aria-current=\"page\"`."
@@ -742,6 +917,11 @@
           "path": "registry/ui/kbd/nd-kbd.css",
           "type": "registry:file",
           "target": "@ui/nd-kbd/nd-kbd.css"
+        },
+        {
+          "path": "registry/ui/kbd/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-kbd/README.md"
         }
       ],
       "docs": "Use `<kbd class=\"nd-kbd\">` for user input; pair it with the real control rather than making it a button."
@@ -758,6 +938,11 @@
           "path": "registry/ui/aspect-ratio/nd-aspect-ratio.css",
           "type": "registry:file",
           "target": "@ui/nd-aspect-ratio/nd-aspect-ratio.css"
+        },
+        {
+          "path": "registry/ui/aspect-ratio/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-aspect-ratio/README.md"
         }
       ],
       "docs": "Set `--nd-aspect-ratio` on `.nd-aspect`; images, videos, and iframes fill the frame with cover."
@@ -774,6 +959,11 @@
           "path": "registry/ui/item/nd-item.css",
           "type": "registry:file",
           "target": "@ui/nd-item/nd-item.css"
+        },
+        {
+          "path": "registry/ui/item/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-item/README.md"
         }
       ],
       "docs": "Compose `.nd-item` parts inside a list; use `--bordered`/`data-selected` for row states."
@@ -795,9 +985,14 @@
           "path": "registry/ui/text/nd-text.ts",
           "type": "registry:ui",
           "target": "@ui/nd-text/nd-text.ts"
+        },
+        {
+          "path": "registry/ui/text/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-text/README.md"
         }
       ],
-      "docs": "Set `variant` to `h1`\u2013`h4`, `caption`, or omit it for the default run; the A2UI component map renders the A2UI `Text` component here."
+      "docs": "Set `variant` to `h1`–`h4`, `caption`, or omit it for the default run; the A2UI component map renders the A2UI `Text` component here."
     },
     {
       "name": "typography",
@@ -811,6 +1006,11 @@
           "path": "registry/ui/typography/nd-typography.css",
           "type": "registry:file",
           "target": "@ui/nd-typography/nd-typography.css"
+        },
+        {
+          "path": "registry/ui/typography/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-typography/README.md"
         }
       ],
       "docs": "Add `.nd-prose` around rendered content; heading levels stay semantic and the width caps at 65ch."
@@ -838,6 +1038,11 @@
           "path": "registry/blocks/code-block/code-block.ts",
           "type": "registry:file",
           "target": "@components/code-block/code-block.ts"
+        },
+        {
+          "path": "registry/blocks/code-block/README.md",
+          "type": "registry:file",
+          "target": "@components/code-block/README.md"
         }
       ],
       "docs": "Copy the block and call `initCodeBlocks(document)`; the copy action emits `nd-copy`."
@@ -860,6 +1065,11 @@
           "path": "registry/blocks/sidebar/sidebar.css",
           "type": "registry:file",
           "target": "@components/sidebar/sidebar.css"
+        },
+        {
+          "path": "registry/blocks/sidebar/README.md",
+          "type": "registry:file",
+          "target": "@components/sidebar/README.md"
         }
       ],
       "docs": "Copy the aside into a layout grid; groups are native `<details>` and the active link uses `aria-current=\"page\"`."
@@ -883,6 +1093,11 @@
           "path": "registry/ui/a2ui-surface/component-map.ts",
           "type": "registry:ui",
           "target": "@ui/nd-a2ui-surface/component-map.ts"
+        },
+        {
+          "path": "registry/ui/a2ui-surface/README.md",
+          "type": "registry:file",
+          "target": "@ui/nd-a2ui-surface/README.md"
         }
       ],
       "docs": "Set `messages` to an A2UI 1.0 message array. Components render as the installed `<nd-*>` elements named in the generated map; unknown or uninstalled components emit `nd-a2ui-error`."
