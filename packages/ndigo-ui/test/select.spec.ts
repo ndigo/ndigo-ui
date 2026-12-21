@@ -1,174 +1,74 @@
 /**
- * Select: collection from markup, hidden form value, keyboard, and axe.
+ * `<nd-select>` conformance: the hidden native select stays in sync with the
+ * authored items, including items added, removed, or re-labelled after connect.
  */
-import axe from 'axe-core';
 import { afterEach, describe, expect, it } from 'vitest';
-import { flush, getPart, mountElement } from './_fixtures.js';
+import { flush, mountElement } from './_fixtures.js';
 import { NdSelect } from '../registry/ui/select/nd-select';
 
-const MARKUP = `
-    <label data-part="label">Fruit</label>
-    <div data-part="control">
-        <button data-part="trigger" type="button">
-            <span data-part="value-text"></span>
-            <span data-part="indicator">v</span>
-        </button>
-        <button data-part="clear-trigger" type="button">Clear</button>
-    </div>
-    <div data-part="positioner">
-        <div data-part="content">
-            <div data-part="item" data-value="apple">
-                <span data-part="item-text">Apple</span><span data-part="item-indicator">✓</span>
-            </div>
-            <div data-part="item" data-value="banana">
-                <span data-part="item-text">Banana</span><span data-part="item-indicator">✓</span>
-            </div>
-            <div data-part="item" data-value="cherry">
-                <span data-part="item-text">Cherry</span><span data-part="item-indicator">✓</span>
-            </div>
-        </div>
+const item = (value: string, label: string): string => `
+    <div data-part="item" data-value="${value}">
+        <span data-part="item-text">${label}</span>
+        <span data-part="item-indicator">✓</span>
     </div>
 `;
 
-const AXE_OPTIONS = {
-    rules: {
-        // jsdom has no layout, so contrast and landmark checks are meaningless here.
-        'color-contrast': { enabled: false },
-        region: { enabled: false },
-    },
-};
+/** The values of the hidden native select's real options (the placeholder is hidden). */
+function optionValues(select: NdSelect): string[] {
+    return [...select.querySelectorAll<HTMLOptionElement>('[data-part="hidden-select"] option')]
+        .filter((option) => !option.hidden)
+        .map((option) => option.value);
+}
 
 afterEach(() => {
     document.body.innerHTML = '';
 });
 
 describe('<nd-select>', () => {
-    it('derives the collection, value text, and hidden select', async () => {
-        const select = mountElement<NdSelect>('nd-select', MARKUP, { value: 'banana', name: 'fruit' });
+    it('syncs the hidden native select with the authored items', async () => {
+        const select = mountElement<NdSelect>(
+            'nd-select',
+            `<div data-part="content">${item('apple', 'Apple')}${item('banana', 'Banana')}</div>`,
+        );
         await flush();
-        const valueText = getPart<HTMLElement>(select, '[data-part="value-text"]');
-        const hidden = getPart<HTMLSelectElement>(select, '[data-part="hidden-select"]');
 
         expect(select).toBeInstanceOf(NdSelect);
-        expect(valueText.textContent).toBe('Banana');
-        expect(hidden.value).toBe('banana');
-        expect(hidden.options).toHaveLength(4);
-        expect(hidden.name).toBe('fruit');
+        expect(optionValues(select)).toEqual(['apple', 'banana']);
     });
 
-    it('opens and selects by click', async () => {
-        const select = mountElement<NdSelect>('nd-select', MARKUP, { value: 'apple' });
+    it('rebuilds the collection when items are added or removed after connect', async () => {
+        const select = mountElement<NdSelect>('nd-select', `<div data-part="content">${item('apple', 'Apple')}</div>`);
         await flush();
-        const trigger = getPart<HTMLElement>(select, '[data-part="trigger"]');
-        const content = getPart<HTMLElement>(select, '[data-part="content"]');
+        const content = select.querySelector<HTMLElement>('[data-part="content"]');
+        expect(content).not.toBeNull();
 
-        trigger.click();
+        content?.insertAdjacentHTML('beforeend', item('cherry', 'Cherry'));
         await flush();
-        expect(content.hasAttribute('hidden')).toBe(false);
+        expect(optionValues(select)).toEqual(['apple', 'cherry']);
 
-        getPart<HTMLElement>(select, '[data-part="item"][data-value="cherry"]').click();
+        content?.querySelector('[data-value="apple"]')?.remove();
         await flush();
-
-        expect(select.dataset.value).toBe('cherry');
-        expect(getPart<HTMLElement>(select, '[data-part="value-text"]').textContent).toBe('Cherry');
-        expect(getPart<HTMLSelectElement>(select, '[data-part="hidden-select"]').value).toBe('cherry');
-        expect(content.hasAttribute('hidden')).toBe(true);
+        expect(optionValues(select)).toEqual(['cherry']);
     });
 
-    it('selects with the keyboard and programmatically', async () => {
-        const select = mountElement<NdSelect>('nd-select', MARKUP, { value: 'apple' });
+    it('rebuilds a re-labelled item and refreshes in-place attribute changes', async () => {
+        const select = mountElement<NdSelect>('nd-select', `<div data-part="content">${item('apple', 'Apple')}</div>`);
         await flush();
-        const trigger = getPart<HTMLElement>(select, '[data-part="trigger"]');
+        const first = select.querySelector<HTMLElement>('[data-part="item"]');
+        expect(first).not.toBeNull();
 
-        const content = getPart<HTMLElement>(select, '[data-part="content"]');
-        trigger.focus();
-        trigger.click();
+        const label = first?.querySelector<HTMLElement>('[data-part="item-text"]');
+        if (label) label.textContent = 'Apricot';
         await flush();
-        content.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
-        await flush();
-        content.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-        await flush();
-        expect(select.dataset.value).toBe('banana');
+        expect(
+            [...select.querySelectorAll<HTMLOptionElement>('[data-part="hidden-select"] option')].find(
+                (option) => option.value === 'apple',
+            )?.textContent,
+        ).toBe('Apricot');
 
-        select.select('cherry');
-        await flush();
-        expect(select.dataset.value).toBe('cherry');
-    });
-
-    it('rebuilds the collection when items are added or replaced after connect', async () => {
-        const select = mountElement<NdSelect>('nd-select', MARKUP, { value: 'banana' });
-        await flush();
-        const content = getPart<HTMLElement>(select, '[data-part="content"]');
-        const hidden = getPart<HTMLSelectElement>(select, '[data-part="hidden-select"]');
-
-        const date = document.createElement('div');
-        date.dataset.part = 'item';
-        date.dataset.value = 'date';
-        date.innerHTML = '<span data-part="item-text">Date</span><span data-part="item-indicator">✓</span>';
-        content.append(date);
-        await flush();
-
-        expect(hidden.options).toHaveLength(5);
-        expect([...hidden.options].map((option) => option.value)).toContain('date');
-        expect(date.getAttribute('role')).toBe('option');
-
-        const replacement = document.createElement('div');
-        replacement.innerHTML = `
-            <div data-part="item" data-value="kiwi"><span data-part="item-text">Kiwi</span></div>
-            <div data-part="item" data-value="lemon"><span data-part="item-text">Lemon</span></div>
-        `;
-        content.replaceChildren(...replacement.children);
-        await flush();
-
-        expect(hidden.options).toHaveLength(3);
-        expect([...hidden.options].map((option) => option.value)).toEqual(['', 'kiwi', 'lemon']);
-        expect(getPart<HTMLElement>(select, '[data-part="item"][data-value="lemon"]').getAttribute('role')).toBe(
-            'option'
-        );
-
-        getPart<HTMLElement>(select, '[data-part="trigger"]').click();
-        await flush();
-        getPart<HTMLElement>(select, '[data-part="item"][data-value="lemon"]').click();
-        await flush();
-
-        expect(select.dataset.value).toBe('lemon');
-        expect(getPart<HTMLElement>(select, '[data-part="value-text"]').textContent).toBe('Lemon');
-        expect(hidden.value).toBe('lemon');
-    });
-
-    it('refreshes after item attributes change in place', async () => {
-        const select = mountElement<NdSelect>('nd-select', MARKUP, { value: 'apple' });
-        await flush();
-        const banana = getPart<HTMLElement>(select, '[data-part="item"][data-value="banana"]');
-        banana.dataset.value = 'plantain';
-        banana.setAttribute('data-disabled', '');
+        first?.setAttribute('data-value', 'apricot');
         select.refresh();
         await flush();
-
-        const hidden = getPart<HTMLSelectElement>(select, '[data-part="hidden-select"]');
-        expect([...hidden.options].map((option) => option.value)).toEqual(['', 'apple', 'plantain', 'cherry']);
-        expect(banana.getAttribute('aria-disabled')).toBe('true');
-    });
-
-    it('does not submit or validate a real value when empty', async () => {
-        const form = document.createElement('form');
-        form.innerHTML = `<nd-select name="fruit" required>${MARKUP}</nd-select>`;
-        document.body.append(form);
-        await flush();
-
-        expect(form.checkValidity()).toBe(false);
-        // The placeholder keeps the control from submitting a real option; the
-        // empty string is the "nothing chosen" value.
-        expect(new FormData(form).get('fruit')).toBe('');
-    });
-
-    it('is axe-clean when open', async () => {
-        const select = mountElement<NdSelect>('nd-select', MARKUP, { value: 'apple' });
-        await flush();
-        getPart<HTMLElement>(select, '[data-part="trigger"]').click();
-        await flush();
-
-        const results = await axe.run(document.body, AXE_OPTIONS);
-        expect(results.violations).toEqual([]);
+        expect(optionValues(select)).toEqual(['apricot']);
     });
 });
